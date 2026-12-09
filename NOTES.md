@@ -1,0 +1,5 @@
+# Notes
+
+- **What broke:** Line 1 of `jobfeed/feed.py` was missing a leading docstring quote (`SyntaxError`), `normalize_city` looked up `CITY_ALIASES` without lowercasing (missing `Bangalore`, `Delhi`, `Gurgaon`, `Navi Mumbai`), `min_years` returned the last number instead of the lowest (dropping `0-2 yrs` and `1-3 years` posts), and `dedupe` was case-sensitive and ignored URL tracking params (`?utm_source=feed`).
+- **What changed:** Fixed `normalize_city`, `min_years`, and `dedupe` (normalizing company, title, city, and canonical URL), filtered `is_fresher` before `dedupe` in `fresher_feed` so senior listings don't shadow fresher ones, added `search(jobs, city=None, role_contains=None, fresher_only=True)` sorted newest first, exposed `GET /jobs` and `GET /` via FastAPI (`app.py`) with a mobile-first `index.html`, and added `tests/test_search.py`.
+- **What we cut / kept out of scope:** Skipped a database, pagination, auth, frontend build tooling/frameworks, and title-based seniority filtering (the sample dataset intentionally pairs titles like "Senior Software Engineer" with "Fresher" experience).
